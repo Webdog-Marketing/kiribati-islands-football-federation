@@ -26,6 +26,19 @@ export default async function CompetitionPage({ params }) {
   const today = new Date().toISOString().slice(0, 10);
   const upcoming = fixtures.filter((f) => !isPlayed(f) && f.date >= today).sort((a, b) => (a.date > b.date ? 1 : a.date < b.date ? -1 : 0));
   const results = fixtures.filter(isPlayed).sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0));
+  // Group results by round when a competition has several (e.g. pools, then knockouts).
+  // Knockout rounds come first, newest first; pool/group rounds follow in name order.
+  const isPoolRound = (r) => /^(pool|group)\b/i.test(r || '');
+  const lastIndex = (r) => fixtures.reduce((m, f, i) => (f.round === r ? i : m), -1);
+  const roundNames = [...new Set(results.map((f) => f.round || ''))];
+  const resultGroups = roundNames
+    .sort((a, b) => {
+      if (isPoolRound(a) !== isPoolRound(b)) return isPoolRound(a) ? 1 : -1;
+      if (isPoolRound(a)) return a.localeCompare(b);
+      return lastIndex(b) - lastIndex(a);
+    })
+    .map((r) => ({ round: r, list: results.filter((f) => (f.round || '') === r) }));
+  const groupedResults = resultGroups.length > 1;
   const groups = c.groups || [];
   const facts = c.facts || [];
   const teams = c.teams.length
@@ -94,6 +107,7 @@ export default async function CompetitionPage({ params }) {
           ) : (
             <p className="empty">The table will appear here once the season is under way.</p>
           )}
+          {table.length && c.tableNote ? <p className="muted" style={{ marginTop: 20 }}>{c.tableNote}</p> : null}
         </div>
       </section>
 
@@ -107,7 +121,18 @@ export default async function CompetitionPage({ params }) {
           ) : null}
           <div className="fixture-group">
             <h2 id="results">Results</h2>
-            {results.length ? <ul className="fixtures">{results.map((f) => <FixtureRow key={f.id} f={f} />)}</ul> : <p className="empty">Results will appear here after each round.</p>}
+            {!results.length ? (
+              <p className="empty">Results will appear here after each round.</p>
+            ) : groupedResults ? (
+              resultGroups.map((g) => (
+                <div key={g.round} className="result-round">
+                  <h3 className="squad-h">{g.round || 'Other matches'}</h3>
+                  <ul className="fixtures">{g.list.map((f) => <FixtureRow key={f.id} f={f} />)}</ul>
+                </div>
+              ))
+            ) : (
+              <ul className="fixtures">{results.map((f) => <FixtureRow key={f.id} f={f} />)}</ul>
+            )}
           </div>
         </div>
       </section>

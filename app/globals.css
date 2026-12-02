@@ -429,6 +429,27 @@ ul { margin: 0; padding: 0; list-style: none; }
 .gallery img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--radius); }
 .gallery a:hover img { opacity: 0.88; }
 
+/* Competition cards showing a logo instead of a photo */
+.comp-card-media.is-logo { background: var(--white); border: 1px solid var(--line); }
+.comp-card-media .logo-fit { width: 82%; height: 82%; object-fit: contain; }
+.comp-card:hover .comp-card-media .logo-fit { transform: none; }
+.result-round + .result-round { margin-top: 40px; }
+
+/* Champions & records */
+.record-grid { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+.record { border-top: 3px solid var(--red); padding-top: 14px; }
+.record-label { margin: 0 0 6px; font-size: 0.875rem; font-weight: 600; color: var(--red); }
+.record-value { margin: 0; font-family: var(--font-display); font-weight: 700; font-size: 1.625rem; line-height: 1.1; text-transform: uppercase; }
+.record-detail { margin: 8px 0 0; font-size: 0.9375rem; color: var(--ink-soft); }
+.champ-groups { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; }
+.champs { min-width: 0; }
+.champs tbody tr:nth-child(-n + 1) td:first-child { color: inherit; background: none; }
+.assoc-list { display: flex; flex-direction: column; gap: 0; border-top: 2px solid var(--navy); }
+.assoc { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: clamp(24px, 4vw, 56px); padding: 32px 0; border-bottom: 1px solid var(--line); scroll-margin-top: calc(var(--header-h) + 16px); }
+.assoc h3 { font-size: 2rem; margin-bottom: 6px; }
+.assoc .tag { margin-bottom: 12px; }
+.assoc-comps { color: var(--ink-soft); }
+
 /* Pools */
 .pool-grid { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
 .pool-card { background: var(--white); border-radius: var(--radius); overflow: hidden; }
@@ -495,6 +516,8 @@ ul { margin: 0; padding: 0; list-style: none; }
 
 /* Responsive */
 @media (max-width: 1080px) {
+  .record-grid { grid-template-columns: repeat(2, 1fr); }
+  .champ-groups { grid-template-columns: 1fr; }
   .pool-grid { grid-template-columns: repeat(2, 1fr); }
   .stage-tables { grid-template-columns: 1fr; }
   .board { grid-template-columns: repeat(3, 1fr); }
@@ -505,6 +528,7 @@ ul { margin: 0; padding: 0; list-style: none; }
 }
 @media (max-width: 900px) {
   .shop-split,
+  .assoc,
   .contact-layout,
   .comp-intro,
   .stat-blocks,
@@ -529,7 +553,7 @@ ul { margin: 0; padding: 0; list-style: none; }
   .hero-inner { min-height: 620px; }
   .hero-media img { object-position: 62% 30%; }
   .squad, .board { grid-template-columns: repeat(2, 1fr); gap: 28px 16px; }
-  .team-grid, .comp-grid, .contact-form, .team-list, .pool-grid { grid-template-columns: 1fr; }
+  .team-grid, .comp-grid, .contact-form, .team-list, .pool-grid, .record-grid { grid-template-columns: 1fr; }
   .standings .c-hide { display: none; }
   .standings { min-width: 0; }
   .standings th, .standings td { padding: 12px 6px; }

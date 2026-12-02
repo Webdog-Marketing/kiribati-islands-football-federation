@@ -34,6 +34,7 @@ export default function Footer() {
             <ul>
               <li><Link href="/about">About KIFF</Link></li>
               <li><Link href="/competitions">Competitions</Link></li>
+              <li><Link href="/champions">Champions &amp; records</Link></li>
               <li><Link href="/get-involved">Partner with us</Link></li>
               <li><Link href="/get-involved#volunteer">Volunteer</Link></li>
               <li><Link href="/contact">Contact</Link></li>

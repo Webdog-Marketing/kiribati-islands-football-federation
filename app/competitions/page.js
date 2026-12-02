@@ -16,8 +16,14 @@ export default async function Competitions() {
             {comps.map((c) => (
               <li key={c.slug}>
                 <Link href={`/competitions/${c.slug}`} className="comp-card">
-                  <div className="comp-card-media">
-                    {c.image ? <img src={c.image} alt="" loading="lazy" /> : <img className="crest" src="/logos/kiribati-crest.svg" alt="" />}
+                  <div className={`comp-card-media ${!c.image && c.logo ? 'is-logo' : ''}`}>
+                    {c.image ? (
+                      <img src={c.image} alt="" loading="lazy" />
+                    ) : c.logo ? (
+                      <img className="logo-fit" src={c.logo} alt="" loading="lazy" />
+                    ) : (
+                      <img className="crest" src="/logos/kiribati-crest.svg" alt="" />
+                    )}
                   </div>
                   <div className="comp-card-body">
                     <p className="tag">{c.category}</p>
@@ -28,6 +34,9 @@ export default async function Competitions() {
               </li>
             ))}
           </ul>
+          <p className="muted" style={{ marginTop: 40 }}>
+            Looking for past winners? See <Link className="text-link" href="/champions">champions &amp; records</Link>, including the island associations.
+          </p>
         </div>
       </section>
     </>
