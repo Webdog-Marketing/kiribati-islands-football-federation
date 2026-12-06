@@ -425,8 +425,10 @@ ul { margin: 0; padding: 0; list-style: none; }
 .standings tbody tr:nth-child(-n + 1) .c-pos { color: var(--white); background: var(--red); font-weight: 700; }
 .team-list { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 0 32px; border-top: 1px solid var(--line-light); }
 .team-list li { padding: 14px 0; border-bottom: 1px solid var(--line-light); font-family: var(--font-display); text-transform: uppercase; font-size: 1.375rem; font-weight: 600; }
-.gallery { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; }
-.gallery img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--radius); }
+.gallery { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 12px; }
+.gallery li { flex: 0 0 auto; max-width: 100%; }
+.gallery img { height: 280px; width: auto; max-width: 100%; object-fit: cover; border-radius: var(--radius); }
+@media (max-width: 600px) { .gallery li { flex-basis: 100%; } .gallery img { height: auto; width: 100%; } }
 .gallery a:hover img { opacity: 0.88; }
 
 /* Competition cards showing a logo instead of a photo */
