@@ -91,7 +91,7 @@ export default async function Champions() {
           <div className="section-head">
             <div>
               <h2 id="associations" className="h2">Island associations</h2>
-              <p className="muted">Football is organised island by island. These associations run their own competitions under KIFF.</p>
+              <p className="muted">Football is organised island by island, and each association runs its own competitions under KIFF. Get to know the islands and the clubs that play there.</p>
             </div>
           </div>
           <div className="assoc-list">
@@ -103,6 +103,13 @@ export default async function Champions() {
                   {a.about ? <p>{a.about}</p> : null}
                   {a.competitions?.length ? (
                     <p className="assoc-comps"><strong>Competitions:</strong> {a.competitions.join(', ')}</p>
+                  ) : null}
+                  {a.facts?.length ? (
+                    <dl className="facts assoc-facts">
+                      {a.facts.map((f) => (
+                        <div key={f.label}><dt>{f.label}</dt><dd>{f.value}</dd></div>
+                      ))}
+                    </dl>
                   ) : null}
                 </div>
                 <div>

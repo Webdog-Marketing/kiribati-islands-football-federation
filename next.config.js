@@ -9,6 +9,7 @@ const nextConfig = {
       { source: '/national-teams', destination: '/teams', permanent: true },
       { source: '/leagues-competitions-clubs', destination: '/competitions', permanent: true },
       { source: '/te-eitei', destination: '/teams/mens', permanent: true },
+      { source: '/competitions/betio-cup', destination: '/competitions/btc-cup', permanent: true },
       { source: '/partnerships', destination: '/get-involved', permanent: true },
     ];
   },
