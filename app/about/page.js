@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import PageHero from '@/components/PageHero';
 import BoardMember from '@/components/BoardMember';
-import { getBoard, regionalAssociations } from '@/lib/airtable';
+import { getBoard, regionalAssociations, associations } from '@/lib/airtable';
 
 export const revalidate = 600;
 export const metadata = {
@@ -100,7 +100,10 @@ export default async function About() {
             <p className="muted" style={{ marginTop: 16 }}>KIFF oversees football across all of the islands of Kiribati, working with these regional associations.</p>
           </div>
           <ol className="regions">
-            {regionalAssociations.map((r) => <li key={r}>{r}</li>)}
+            {regionalAssociations.map((r) => {
+              const a = associations.find((x) => x.name === r);
+              return <li key={r}>{a ? <Link href={`/champions#${a.slug}`}>{r}</Link> : r}</li>;
+            })}
           </ol>
         </div>
       </section>
