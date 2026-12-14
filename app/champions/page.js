@@ -100,6 +100,7 @@ export default async function Champions() {
                 <div className="assoc-head">
                   <h3>{a.name}</h3>
                   <p className="tag">{a.island}</p>
+                  {a.image ? <img className="assoc-photo" src={a.image} alt={a.imageAlt || ''} loading="lazy" /> : null}
                   {a.about ? <p>{a.about}</p> : null}
                   {a.competitions?.length ? (
                     <p className="assoc-comps"><strong>Competitions:</strong> {a.competitions.join(', ')}</p>
