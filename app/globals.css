@@ -580,3 +580,6 @@ ul { margin: 0; padding: 0; list-style: none; }
   *, *::before, *::after { transition: none !important; animation: none !important; }
 }
 .assoc-photo { display: block; width: 100%; height: auto; border-radius: var(--radius); margin: 12px 0 16px; }
+.news-gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); margin-top: 32px; }
+.news-gallery li { max-width: none; }
+.news-gallery img { width: 100%; height: auto; aspect-ratio: 4 / 3; }

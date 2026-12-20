@@ -60,6 +60,13 @@ export default async function Article({ params }) {
         </header>
         <div className="wrap article-body">
           <Prose text={a.body} />
+          {a.gallery?.length ? (
+            <ul className="gallery news-gallery" aria-label="Photos">
+              {a.gallery.map((src) => (
+                <li key={src}><a href={src} target="_blank" rel="noopener noreferrer"><img src={src} alt="" loading="lazy" /></a></li>
+              ))}
+            </ul>
+          ) : null}
           {a.sourceUrl ? (
             <aside className="source-box">
               <p>Written by {a.author || 'the original author'} and first published by {a.sourceName || 'the original publisher'}. Shared here with their permission.</p>
