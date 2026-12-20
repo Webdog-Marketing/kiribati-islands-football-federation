@@ -95,7 +95,7 @@ export default async function Champions() {
             </div>
           </div>
           <div className="assoc-list">
-            {associations.map((a) => (
+            {[...associations].sort((x, y) => x.name.localeCompare(y.name)).map((a) => (
               <article key={a.slug} id={a.slug} className="assoc">
                 <div className="assoc-head">
                   <h3>{a.name}</h3>
@@ -104,6 +104,9 @@ export default async function Champions() {
                   {a.about ? <p>{a.about}</p> : null}
                   {a.competitions?.length ? (
                     <p className="assoc-comps"><strong>Competitions:</strong> {a.competitions.join(', ')}</p>
+                  ) : null}
+                  {a.facebook ? (
+                    <p className="assoc-comps"><a className="text-link" href={a.facebook} target="_blank" rel="noopener noreferrer">Follow {a.name.replace(' Football Association', ' FA')} on Facebook</a></p>
                   ) : null}
                   {a.facts?.length ? (
                     <dl className="facts assoc-facts">
